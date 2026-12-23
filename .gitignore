@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Standalone Arduino firmware
+/firmware/
+
+# Node-RED credentials and runtime
+node-red/*_cred.json
+node-red/.config*
+node-red/.flows*
+node-red/.sessions*
+node-red/settings.js
+node-red/context/
+node-red/*.backup
+
+# Build output
+dist/
+build/
+
+# Database backups
+*.sql.gz
+*.dump
+backups/
+
+# Logs
+*.log
+logs/
+
+# Editor configuration
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db

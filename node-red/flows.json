@@ -1,0 +1,1639 @@
+[
+    {
+        "id": "28b8dfa5a175803c",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "c614b88863a14c2b",
+        "type": "tab",
+        "label": "MachineWatch - MQTT",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "c2dde3071fad138e",
+        "type": "MySQLdatabase",
+        "name": "MachineWatch Database",
+        "host": "127.0.0.1",
+        "port": "3306",
+        "db": "machine_monitoring_db",
+        "tz": "+00:00",
+        "charset": "UTF8MB4"
+    },
+    {
+        "id": "71e491e866cfa409",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false,
+        "allowDebugView": true
+    },
+    {
+        "id": "7f36899c5006b4af",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "4037be9f22241974",
+        "type": "ui-page",
+        "name": "MachineWatch IoT",
+        "ui": "71e491e866cfa409",
+        "path": "/monitoring",
+        "icon": "monitor-dashboard",
+        "layout": "grid",
+        "theme": "7f36899c5006b4af",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "6b9d359fc1ba1a90",
+        "type": "ui-group",
+        "name": "Sensor Monitoring",
+        "page": "4037be9f22241974",
+        "width": 6,
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "16d1cd19803fecf4",
+        "type": "ui-group",
+        "name": "Actuator Control",
+        "page": "4037be9f22241974",
+        "width": 6,
+        "height": 1,
+        "order": 4,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "58dde5a41934735c",
+        "type": "ui-group",
+        "name": "Telemetry History",
+        "page": "4037be9f22241974",
+        "width": "12",
+        "height": 1,
+        "order": 5,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "c6a80784d0a80e6e",
+        "type": "ui-group",
+        "name": "Device Information",
+        "page": "4037be9f22241974",
+        "width": "12",
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "c42213dcd805538a",
+        "type": "ui-group",
+        "name": "Telemetry Records",
+        "page": "4037be9f22241974",
+        "width": "12",
+        "height": 1,
+        "order": 6,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "a1d01f8744680c0c",
+        "type": "ui-group",
+        "name": "Machine Condition",
+        "page": "4037be9f22241974",
+        "width": "12",
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "4b19d3542379ef08",
+        "type": "telegram bot",
+        "botname": "haltev_bot",
+        "usernames": "",
+        "chatids": "",
+        "baseapiurl": "",
+        "testenvironment": false,
+        "updatemode": "polling",
+        "pollinterval": 300,
+        "usesocks": false,
+        "sockshost": "",
+        "socksprotocol": "socks5",
+        "socksport": 6667,
+        "socksusername": "anonymous",
+        "sockspassword": "",
+        "bothost": "",
+        "botpath": "",
+        "localbothost": "0.0.0.0",
+        "localbotport": 8443,
+        "publicbotport": 8443,
+        "privatekey": "",
+        "certificate": "",
+        "useselfsignedcertificate": false,
+        "sslterminated": false,
+        "verboselogging": false
+    },
+    {
+        "id": "6b1a2dad95f7fe44",
+        "type": "tls-config",
+        "name": "MachineWatch TLS",
+        "certType": "files",
+        "cert": "",
+        "key": "",
+        "p12": "",
+        "p12name": "",
+        "ca": "",
+        "certname": "",
+        "keyname": "",
+        "caname": "ca.crt",
+        "servername": "",
+        "verifyservercert": true,
+        "alpnprotocol": "",
+        "certEnv": "",
+        "keyEnv": "",
+        "caEnv": ""
+    },
+    {
+        "id": "2e079d059bf7424e",
+        "type": "mqtt-broker",
+        "name": "MachineWatch Secure Broker",
+        "broker": "127.0.0.1",
+        "port": "1883",
+        "tls": "6b1a2dad95f7fe44",
+        "clientid": "machinewatch-nodered",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "3cdc1e0460e611ac",
+        "type": "inject",
+        "z": "28b8dfa5a175803c",
+        "name": "Sensor Data",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "factory/line-01/machine-001/telemetry",
+        "payload": "{     \"temperature\": 29.2,     \"humidity\": 62 }",
+        "payloadType": "json",
+        "x": 250,
+        "y": 340,
+        "wires": [
+            [
+                "4027642a9ed24650"
+            ]
+        ]
+    },
+    {
+        "id": "3206576d59677eb3",
+        "type": "debug",
+        "z": "28b8dfa5a175803c",
+        "name": "NORMAL",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 940,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "0b330c95b9649ad1",
+        "type": "function",
+        "z": "28b8dfa5a175803c",
+        "name": "Process Message",
+        "func": "msg.payload = msg.payload.toUpperCase();\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 530,
+        "y": 220,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "4027642a9ed24650",
+        "type": "change",
+        "z": "28b8dfa5a175803c",
+        "name": "Set Device ID",
+        "rules": [
+            {
+                "t": "set",
+                "p": "msg.payload.device_id",
+                "pt": "msg",
+                "to": "machine-001",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 460,
+        "y": 340,
+        "wires": [
+            [
+                "d164837fca492f5f"
+            ]
+        ]
+    },
+    {
+        "id": "d164837fca492f5f",
+        "type": "switch",
+        "z": "28b8dfa5a175803c",
+        "name": "Check Temperature",
+        "property": "payload.temperature",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "lt",
+                "v": "30",
+                "vt": "num"
+            },
+            {
+                "t": "lt",
+                "v": "40",
+                "vt": "num"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 3,
+        "x": 690,
+        "y": 340,
+        "wires": [
+            [
+                "3206576d59677eb3"
+            ],
+            [
+                "9b4ca1eccd1bf6c1"
+            ],
+            [
+                "e17bf35d289bfb67"
+            ]
+        ]
+    },
+    {
+        "id": "e17bf35d289bfb67",
+        "type": "debug",
+        "z": "28b8dfa5a175803c",
+        "name": "CRITICAL",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 940,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "9b4ca1eccd1bf6c1",
+        "type": "debug",
+        "z": "28b8dfa5a175803c",
+        "name": "WARNING",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 950,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "dcc722e09a690215",
+        "type": "mqtt in",
+        "z": "c614b88863a14c2b",
+        "name": "Receive Telemetry",
+        "topic": "factory/+/+/telemetry",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "2e079d059bf7424e",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 190,
+        "y": 540,
+        "wires": [
+            [
+                "bd28705099cbc5eb",
+                "b7a555beb5688dae",
+                "5d8107c21f7c1b23",
+                "638ab366aab13ee5",
+                "141c2ec6234ba439",
+                "9d86577739487f8c"
+            ]
+        ]
+    },
+    {
+        "id": "b7a555beb5688dae",
+        "type": "debug",
+        "z": "c614b88863a14c2b",
+        "name": "DEBUG RAW",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1020,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "bd28705099cbc5eb",
+        "type": "switch",
+        "z": "c614b88863a14c2b",
+        "name": "Check Temperature",
+        "property": "payload.temperature",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "lt",
+                "v": "30",
+                "vt": "num"
+            },
+            {
+                "t": "lt",
+                "v": "40",
+                "vt": "num"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 3,
+        "x": 690,
+        "y": 560,
+        "wires": [
+            [
+                "ccea4c874a877ed5"
+            ],
+            [
+                "44cdc90338e76b8a"
+            ],
+            [
+                "32a955b3cd3776ad"
+            ]
+        ]
+    },
+    {
+        "id": "ccea4c874a877ed5",
+        "type": "debug",
+        "z": "c614b88863a14c2b",
+        "name": "NORMAL",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 880,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "44cdc90338e76b8a",
+        "type": "debug",
+        "z": "c614b88863a14c2b",
+        "name": "WARNING",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 890,
+        "y": 660,
+        "wires": []
+    },
+    {
+        "id": "32a955b3cd3776ad",
+        "type": "debug",
+        "z": "c614b88863a14c2b",
+        "name": "CRITICAL",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 880,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "0af3c47c05a098f8",
+        "type": "mysql",
+        "z": "c614b88863a14c2b",
+        "mydb": "c2dde3071fad138e",
+        "name": "",
+        "x": 670,
+        "y": 280,
+        "wires": [
+            [
+                "83241b7bb751119e",
+                "41705e905131985d"
+            ]
+        ]
+    },
+    {
+        "id": "8a288946cc99dbc6",
+        "type": "inject",
+        "z": "c614b88863a14c2b",
+        "name": "Get Telemetry",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 210,
+        "y": 280,
+        "wires": [
+            [
+                "092d34f383bf0a72"
+            ]
+        ]
+    },
+    {
+        "id": "092d34f383bf0a72",
+        "type": "function",
+        "z": "c614b88863a14c2b",
+        "name": "Query Telemetry",
+        "func": "msg.topic = `\n    SELECT\n        t.id,\n        d.device_code AS device_id,\n        t.temperature,\n        t.humidity,\n        t.recorded_at\n    FROM telemetry_logs AS t\n    INNER JOIN devices AS d\n        ON t.device_id = d.id\n    ORDER BY t.id DESC\n    LIMIT 50\n`;\n\nmsg.payload = [];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 280,
+        "wires": [
+            [
+                "0af3c47c05a098f8"
+            ]
+        ]
+    },
+    {
+        "id": "83241b7bb751119e",
+        "type": "debug",
+        "z": "c614b88863a14c2b",
+        "name": "Database Result",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1020,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "416ca19a9190c3a9",
+        "type": "inject",
+        "z": "c614b88863a14c2b",
+        "name": "Turn LED ON",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{     \"device_id\": \"machine-001\",     \"actuator\": \"led\",     \"action\": \"ON\" }",
+        "payloadType": "json",
+        "x": 210,
+        "y": 940,
+        "wires": [
+            [
+                "e2dc570fa82c4f93"
+            ]
+        ]
+    },
+    {
+        "id": "17b053d49c487e73",
+        "type": "inject",
+        "z": "c614b88863a14c2b",
+        "name": "Turn LED OFF",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{     \"device_id\": \"machine-001\",     \"actuator\": \"led\",     \"action\": \"OFF\" }",
+        "payloadType": "json",
+        "x": 210,
+        "y": 1020,
+        "wires": [
+            [
+                "e2dc570fa82c4f93"
+            ]
+        ]
+    },
+    {
+        "id": "e2dc570fa82c4f93",
+        "type": "mqtt out",
+        "z": "c614b88863a14c2b",
+        "name": "Publish Actuator Command",
+        "topic": "factory/line-01/machine-001/command",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "2e079d059bf7424e",
+        "x": 560,
+        "y": 1020,
+        "wires": []
+    },
+    {
+        "id": "56458e8044baf0e0",
+        "type": "ui-gauge",
+        "z": "c614b88863a14c2b",
+        "name": "Temperature Gauge",
+        "group": "6b9d359fc1ba1a90",
+        "order": 2,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Temperature",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "Normal",
+                "textType": "str"
+            },
+            {
+                "from": "30",
+                "color": "#ffc800",
+                "text": "Warning",
+                "textType": "str"
+            },
+            {
+                "from": "40",
+                "color": "#ea5353",
+                "text": "Critical",
+                "textType": "str"
+            }
+        ],
+        "min": 0,
+        "max": "50",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 1070,
+        "y": 780,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "5d8107c21f7c1b23",
+        "type": "function",
+        "z": "c614b88863a14c2b",
+        "name": "Extract Temperature",
+        "func": "const temperature = msg.payload?.temperature;\n\nif (\n    typeof temperature !== \"number\" ||\n    !Number.isFinite(temperature)\n) {\n    node.warn(\"Invalid temperature value\");\n    return null;\n}\n\nmsg.payload = temperature;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 620,
+        "wires": [
+            [
+                "56458e8044baf0e0"
+            ]
+        ]
+    },
+    {
+        "id": "141c2ec6234ba439",
+        "type": "function",
+        "z": "c614b88863a14c2b",
+        "name": "Extract Humidity",
+        "func": "const humidity = msg.payload?.humidity;\n\nif (\n    typeof humidity !== \"number\" ||\n    !Number.isFinite(humidity)\n) {\n    node.warn(\"Invalid humidity value\");\n    return null;\n}\n\nmsg.payload = humidity;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 450,
+        "y": 480,
+        "wires": [
+            [
+                "a01045fc9ada187a"
+            ]
+        ]
+    },
+    {
+        "id": "a01045fc9ada187a",
+        "type": "ui-gauge",
+        "z": "c614b88863a14c2b",
+        "name": "Humidity Gauge",
+        "group": "6b9d359fc1ba1a90",
+        "order": 1,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Humidity",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "Low",
+                "textType": "str"
+            },
+            {
+                "from": "40",
+                "color": "#ffc800",
+                "text": "Normal",
+                "textType": "str"
+            },
+            {
+                "from": "70",
+                "color": "#ea5353",
+                "text": "High",
+                "textType": "str"
+            }
+        ],
+        "min": 0,
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 940,
+        "y": 500,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "638ab366aab13ee5",
+        "type": "function",
+        "z": "c614b88863a14c2b",
+        "name": "Prepare Chart Data",
+        "func": "const { temperature, humidity } = msg.payload;\n\nif (\n    !Number.isFinite(temperature) ||\n    !Number.isFinite(humidity)\n) {\n    node.warn(\"Invalid telemetry data\");\n    return null;\n}\n\nconst timestamp = Date.now();\n\nconst temperatureMessage = {\n    topic: \"Temperature\",\n    payload: temperature,\n    timestamp: timestamp\n};\n\nconst humidityMessage = {\n    topic: \"Humidity\",\n    payload: humidity,\n    timestamp: timestamp\n};\n\nreturn [[temperatureMessage, humidityMessage]];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 450,
+        "y": 440,
+        "wires": [
+            [
+                "e1db730af4d21795"
+            ]
+        ]
+    },
+    {
+        "id": "e1db730af4d21795",
+        "type": "ui-chart",
+        "z": "c614b88863a14c2b",
+        "group": "58dde5a41934735c",
+        "name": "Telemetry Chart",
+        "label": "Temperature & Humidity History",
+        "order": 1,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Sensor Reading",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "100",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": "2",
+        "showLegend": true,
+        "removeOlder": "5",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#cd70ff"
+        ],
+        "gridColorDefault": true,
+        "width": "12",
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 940,
+        "y": 460,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "acde403d63d09d1b",
+        "type": "ui-button",
+        "z": "c614b88863a14c2b",
+        "group": "16d1cd19803fecf4",
+        "name": "Dashboard LED ON",
+        "label": "TURN LED ON",
+        "order": 1,
+        "width": "3",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "power",
+        "iconPosition": "left",
+        "payload": "{     \"device_id\": \"machine-001\",     \"actuator\": \"led\",     \"action\": \"ON\" }",
+        "payloadType": "json",
+        "topic": "factory/line-01/machine-001/command",
+        "topicType": "str",
+        "buttonColor": "#16A34A",
+        "textColor": "#FFFFFF",
+        "iconColor": "#FFFFFF",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 210,
+        "y": 1080,
+        "wires": [
+            [
+                "e2dc570fa82c4f93"
+            ]
+        ]
+    },
+    {
+        "id": "8a4a2dbd9f9a91e7",
+        "type": "ui-button",
+        "z": "c614b88863a14c2b",
+        "group": "16d1cd19803fecf4",
+        "name": "Dashboard LED OFF",
+        "label": "TURN LED OFF",
+        "order": 2,
+        "width": "3",
+        "height": "1",
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "power-off",
+        "iconPosition": "left",
+        "payload": "{     \"device_id\": \"machine-001\",     \"actuator\": \"led\",     \"action\": \"OFF\" }",
+        "payloadType": "json",
+        "topic": "factory/line-01/machine-001/command",
+        "topicType": "str",
+        "buttonColor": "#DC2626",
+        "textColor": "#FFFFFF",
+        "iconColor": "#FFFFFF",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 200,
+        "y": 1140,
+        "wires": [
+            [
+                "e2dc570fa82c4f93"
+            ]
+        ]
+    },
+    {
+        "id": "3791e6f2c8626f69",
+        "type": "mqtt in",
+        "z": "c614b88863a14c2b",
+        "name": "Receive Actuator Feedback",
+        "topic": "factory/line-01/machine-001/actuator",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "2e079d059bf7424e",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 220,
+        "y": 360,
+        "wires": [
+            [
+                "5fdd31bbb127b4aa"
+            ]
+        ]
+    },
+    {
+        "id": "5fdd31bbb127b4aa",
+        "type": "function",
+        "z": "c614b88863a14c2b",
+        "name": "Extract Actuator State",
+        "func": "msg.payload = msg.payload.state;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 500,
+        "y": 360,
+        "wires": [
+            [
+                "894bc4acb47f82fa"
+            ]
+        ]
+    },
+    {
+        "id": "894bc4acb47f82fa",
+        "type": "ui-text",
+        "z": "c614b88863a14c2b",
+        "group": "16d1cd19803fecf4",
+        "order": 3,
+        "width": "6",
+        "height": "1",
+        "name": "\tLED Status",
+        "label": "LED Status",
+        "format": "{{msg.payload}}",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 730,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "063ce7d5d7290175",
+        "type": "mqtt in",
+        "z": "c614b88863a14c2b",
+        "name": "Receive Device Status",
+        "topic": "factory/line-01/machine-001/status",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "2e079d059bf7424e",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 260,
+        "y": 1480,
+        "wires": [
+            [
+                "16342ff538f46f0d",
+                "a1178dfac66bf0b8",
+                "862e035687f281b3"
+            ]
+        ]
+    },
+    {
+        "id": "16342ff538f46f0d",
+        "type": "debug",
+        "z": "c614b88863a14c2b",
+        "name": "Device Status Debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 560,
+        "y": 1480,
+        "wires": []
+    },
+    {
+        "id": "a1178dfac66bf0b8",
+        "type": "ui-template",
+        "z": "c614b88863a14c2b",
+        "group": "c6a80784d0a80e6e",
+        "page": "",
+        "ui": "",
+        "name": "Device Status Indicator",
+        "order": 1,
+        "width": "12",
+        "height": "2",
+        "head": "",
+        "format": "\n<template>\n    <div class=\"device-card\">\n        <div>\n            <div class=\"device-name\">\n                {{ msg?.payload?.device_id || 'machine-001' }}\n            </div>\n\n            <div class=\"device-line\">\n                Production Line: line-01\n            </div>\n        </div>\n\n        <div\n            class=\"status-badge\"\n            :class=\"msg?.payload?.status || 'unknown'\"\n        >\n            <span class=\"status-dot\"></span>\n\n            {{ (msg?.payload?.status || 'unknown').toUpperCase() }}\n        </div>\n    </div>\n</template>\n\n<style>\n    .device-card {\n        display: flex;\n        align-items: center;\n        justify-content: space-between;\n        padding: 16px;\n        gap: 16px;\n    }\n\n    .device-name {\n        font-size: 22px;\n        font-weight: 700;\n    }\n\n    .device-line {\n        font-size: 14px;\n        opacity: 0.7;\n        margin-top: 4px;\n    }\n\n    .status-badge {\n        display: flex;\n        align-items: center;\n        gap: 8px;\n        padding: 8px 16px;\n        border-radius: 20px;\n        font-size: 14px;\n        font-weight: 600;\n    }\n\n    .status-dot {\n        width: 10px;\n        height: 10px;\n        border-radius: 50%;\n        background: currentColor;\n    }\n\n    .status-badge.online {\n        background: #dcfce7;\n        color: #15803d;\n    }\n\n    .status-badge.offline {\n        background: #fee2e2;\n        color: #dc2626;\n    }\n\n    .status-badge.unknown {\n        background: #f3f4f6;\n        color: #6b7280;\n    }\n</style>\n",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 570,
+        "y": 1580,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ce791f23028d5292",
+        "type": "ui-table",
+        "z": "c614b88863a14c2b",
+        "group": "c42213dcd805538a",
+        "name": "Telemetry Table",
+        "label": "",
+        "order": 1,
+        "width": "12",
+        "height": "6",
+        "maxrows": "10",
+        "passthru": false,
+        "autocols": false,
+        "showSearch": true,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [
+            {
+                "title": "ID",
+                "key": "ID",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            },
+            {
+                "title": "Device",
+                "key": "Device",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            },
+            {
+                "title": "Temperature",
+                "key": "Temperature",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            },
+            {
+                "title": "Humidity",
+                "key": "Humidity",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            },
+            {
+                "title": "Recorded At",
+                "key": "Recorded At",
+                "keyType": "key",
+                "type": "text",
+                "width": "",
+                "align": "start"
+            }
+        ],
+        "mobileBreakpoint": "sm",
+        "mobileBreakpointType": "defaults",
+        "action": "replace",
+        "uniqueKey": "",
+        "className": "",
+        "x": 1280,
+        "y": 380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "41705e905131985d",
+        "type": "function",
+        "z": "c614b88863a14c2b",
+        "name": "Format Telemetry Records",
+        "func": "msg.payload = msg.payload.map((record) => ({\n    \"ID\": record.id,\n    \"Device\": record.device_id,\n    \"Temperature\": `${record.temperature} °C`,\n    \"Humidity\": `${record.humidity}%`,\n    \"Recorded At\": new Date(record.recorded_at)\n        .toLocaleString(\"en-GB\", {\n            timeZone: \"Asia/Jakarta\"\n        })\n}));\n\nmsg.action = \"replace\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1000,
+        "y": 320,
+        "wires": [
+            [
+                "ce791f23028d5292"
+            ]
+        ]
+    },
+    {
+        "id": "9d86577739487f8c",
+        "type": "function",
+        "z": "c614b88863a14c2b",
+        "name": "Evaluate Machine Condition",
+        "func": "const { device_id, temperature, humidity } = msg.payload;\n\nif (!Number.isFinite(temperature)) {\n    node.warn(\"Invalid temperature value\");\n    return null;\n}\n\nlet condition;\nlet color;\nlet description;\n\nif (temperature >= 38) {\n    condition = \"CRITICAL\";\n    color = \"#DC2626\";\n    description = \"Temperature exceeds critical threshold\";\n} else if (temperature > 30) {\n    condition = \"WARNING\";\n    color = \"#D97706\";\n    description = \"Temperature exceeds normal threshold\";\n} else {\n    condition = \"NORMAL\";\n    color = \"#16A34A\";\n    description = \"Temperature is within normal range\";\n}\n\nmsg.payload = {\n    device_id,\n    temperature,\n    humidity,\n    condition,\n    color,\n    description,\n    timestamp: new Date().toISOString()\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 680,
+        "wires": [
+            [
+                "b84e16131d44131e",
+                "119786dacefb4268",
+                "6514d7872f138540"
+            ]
+        ]
+    },
+    {
+        "id": "b84e16131d44131e",
+        "type": "debug",
+        "z": "c614b88863a14c2b",
+        "name": "Machine Condition Debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 870,
+        "y": 880,
+        "wires": []
+    },
+    {
+        "id": "119786dacefb4268",
+        "type": "ui-template",
+        "z": "c614b88863a14c2b",
+        "group": "a1d01f8744680c0c",
+        "page": "",
+        "ui": "",
+        "name": "Machine Condition Card",
+        "order": 1,
+        "width": "12",
+        "height": "3",
+        "head": "",
+        "format": "<template>\n    <div v-if=\"msg && msg.payload\" class=\"condition-card\">\n        <div class=\"condition-label\">\n            Machine Condition\n        </div>\n\n        <div\n            class=\"condition-status\"\n            :style=\"{ color: msg.payload.color }\"\n        >\n            {{ msg.payload.condition }}\n        </div>\n\n        <div class=\"condition-description\">\n            {{ msg.payload.description }}\n        </div>\n\n        <div class=\"condition-temperature\">\n            {{ msg.payload.temperature }} °C\n        </div>\n    </div>\n\n    <div v-else>\n        Waiting for telemetry...\n    </div>\n</template>\n\n<style>\n.condition-card {\n    padding: 16px;\n    text-align: center;\n}\n\n.condition-label {\n    font-size: 14px;\n    opacity: 0.7;\n}\n\n.condition-status {\n    font-size: 28px;\n    font-weight: 700;\n    margin: 12px 0;\n}\n\n.condition-description {\n    font-size: 13px;\n    opacity: 0.8;\n}\n\n.condition-temperature {\n    font-size: 20px;\n    font-weight: 600;\n    margin-top: 12px;\n}\n</style>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 870,
+        "y": 940,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "291940fa88945e7f",
+        "type": "telegram receiver",
+        "z": "c614b88863a14c2b",
+        "name": "Receive Telegram Message",
+        "bot": "4b19d3542379ef08",
+        "saveDataDir": "",
+        "filterCommands": false,
+        "hasinput": false,
+        "inputs": 0,
+        "handleallupdates": false,
+        "handleprocessupdates": false,
+        "x": 920,
+        "y": 1200,
+        "wires": [
+            [
+                "c87ccc8e8c836cd6"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "c87ccc8e8c836cd6",
+        "type": "debug",
+        "z": "c614b88863a14c2b",
+        "name": "Telegram Debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1180,
+        "y": 1280,
+        "wires": []
+    },
+    {
+        "id": "1966b616006721ba",
+        "type": "inject",
+        "z": "c614b88863a14c2b",
+        "name": "Test Notification",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 920,
+        "y": 1360,
+        "wires": [
+            [
+                "04c1ab13a04089d5"
+            ]
+        ]
+    },
+    {
+        "id": "04c1ab13a04089d5",
+        "type": "function",
+        "z": "c614b88863a14c2b",
+        "name": "Prepare Telegram Message",
+        "func": "msg.payload = {\n    chatId: 101512328,\n    type: \"message\",\n    content: \"MachineWatch notification test.\"\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1060,
+        "y": 1440,
+        "wires": [
+            [
+                "51d48bdf858bc373"
+            ]
+        ]
+    },
+    {
+        "id": "51d48bdf858bc373",
+        "type": "telegram sender",
+        "z": "c614b88863a14c2b",
+        "name": "Send Telegram Notification",
+        "bot": "4b19d3542379ef08",
+        "haserroroutput": false,
+        "outputs": 1,
+        "x": 1300,
+        "y": 1500,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6514d7872f138540",
+        "type": "function",
+        "z": "c614b88863a14c2b",
+        "name": "Prepare Temperature Alert",
+        "func": "const {\n    device_id,\n    temperature,\n    humidity,\n    condition\n} = msg.payload;\n\n// Validate incoming data\nif (\n    !device_id ||\n    !Number.isFinite(temperature) ||\n    ![\"NORMAL\", \"WARNING\", \"CRITICAL\"].includes(condition)\n) {\n    node.warn(\"Invalid machine condition payload\");\n    return null;\n}\n\nconst contextKey = `lastCondition:${device_id}`;\nconst previousCondition = context.get(contextKey);\n\n// Prevent duplicate notifications\nif (previousCondition === condition) {\n    return null;\n}\n\ncontext.set(contextKey, condition);\n\nlet title;\nlet message;\n\n// Evaluate notification type\nswitch (condition) {\n    case \"WARNING\":\n        title = \"⚠️ MACHINEWATCH WARNING\";\n        message = \"Machine temperature is above normal.\";\n        break;\n\n    case \"CRITICAL\":\n        title = \"🚨 MACHINEWATCH CRITICAL\";\n        message = \"Immediate inspection is required.\";\n        break;\n\n    case \"NORMAL\":\n        if (\n            previousCondition !== \"WARNING\" &&\n            previousCondition !== \"CRITICAL\"\n        ) {\n            return null;\n        }\n\n        title = \"✅ MACHINEWATCH RECOVERY\";\n        message = \"Machine temperature has returned to normal.\";\n        break;\n\n    default:\n        return null;\n}\n\nmsg.payload = {\n    chatId: 101512328,\n    type: \"message\",\n    content: `${title}\n\nDevice: ${device_id}\nTemperature: ${temperature} °C\nHumidity: ${humidity ?? \"N/A\"}%\nPrevious Condition: ${previousCondition ?? \"UNKNOWN\"}\nCurrent Condition: ${condition}\n\n${message}`\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 870,
+        "y": 1000,
+        "wires": [
+            [
+                "98de573ba75b6d2e",
+                "2ab61a7147bf292e"
+            ]
+        ]
+    },
+    {
+        "id": "98de573ba75b6d2e",
+        "type": "telegram sender",
+        "z": "c614b88863a14c2b",
+        "name": "Send Telegram Notification",
+        "bot": "4b19d3542379ef08",
+        "haserroroutput": true,
+        "outputs": 2,
+        "x": 1220,
+        "y": 940,
+        "wires": [
+            [
+                "d62ad0f40dbc07fa"
+            ],
+            [
+                "bb3f0937936bd5ed"
+            ]
+        ]
+    },
+    {
+        "id": "0efa8785fdb5f150",
+        "type": "inject",
+        "z": "c614b88863a14c2b",
+        "name": "Test Normal",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{     \"device_id\": \"machine-001\",     \"temperature\": 28,     \"humidity\": 45 }",
+        "payloadType": "json",
+        "x": 210,
+        "y": 680,
+        "wires": [
+            [
+                "9d86577739487f8c"
+            ]
+        ]
+    },
+    {
+        "id": "4a6143f1f4ab3e7b",
+        "type": "inject",
+        "z": "c614b88863a14c2b",
+        "name": "Test Warning",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{     \"device_id\": \"machine-001\",     \"temperature\": 34,     \"humidity\": 45 }",
+        "payloadType": "json",
+        "x": 210,
+        "y": 740,
+        "wires": [
+            [
+                "9d86577739487f8c"
+            ]
+        ]
+    },
+    {
+        "id": "a20758c60bc01c1e",
+        "type": "inject",
+        "z": "c614b88863a14c2b",
+        "name": "Test Critical",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{     \"device_id\": \"machine-001\",     \"temperature\": 42,     \"humidity\": 45 }",
+        "payloadType": "json",
+        "x": 210,
+        "y": 800,
+        "wires": [
+            [
+                "9d86577739487f8c"
+            ]
+        ]
+    },
+    {
+        "id": "862e035687f281b3",
+        "type": "function",
+        "z": "c614b88863a14c2b",
+        "name": "Prepare Device Alert",
+        "func": "const { device_id, status } = msg.payload;\n\nif (!device_id || typeof status !== \"string\") {\n    return null;\n}\n\nconst currentStatus = status.toLowerCase();\n\nif (![\"online\", \"offline\"].includes(currentStatus)) {\n    return null;\n}\n\nconst contextKey = `deviceStatus:${device_id}`;\nconst previousStatus = context.get(contextKey);\n\n// Prevent duplicate notifications\nif (previousStatus === currentStatus) {\n    return null;\n}\n\ncontext.set(contextKey, currentStatus);\n\nlet title;\nlet message;\n\nif (currentStatus === \"offline\") {\n    title = \"🔴 MACHINEWATCH DEVICE OFFLINE\";\n    message = \"Device connection has been lost.\";\n} else {\n    if (previousStatus !== \"offline\") {\n        return null;\n    }\n\n    title = \"🟢 MACHINEWATCH DEVICE RECOVERY\";\n    message = \"Device connection has been restored.\";\n}\n\nconst timestamp = new Date().toLocaleString(\"en-GB\", {\n    timeZone: \"Asia/Jakarta\"\n});\n\nmsg.payload = {\n    chatId: 101512328,\n    type: \"message\",\n    content: `${title}\n\nDevice: ${device_id}\nPrevious Status: ${(previousStatus ?? \"unknown\").toUpperCase()}\nCurrent Status: ${currentStatus.toUpperCase()}\nTime: ${timestamp} WIB\n\n${message}`\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 1660,
+        "wires": [
+            [
+                "f2a1d03774fe2a05"
+            ]
+        ]
+    },
+    {
+        "id": "f2a1d03774fe2a05",
+        "type": "telegram sender",
+        "z": "c614b88863a14c2b",
+        "name": "Send Telegram Notification",
+        "bot": "4b19d3542379ef08",
+        "haserroroutput": false,
+        "outputs": 1,
+        "x": 820,
+        "y": 1700,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2ab61a7147bf292e",
+        "type": "debug",
+        "z": "c614b88863a14c2b",
+        "name": "Debug Alert",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1110,
+        "y": 1080,
+        "wires": []
+    },
+    {
+        "id": "d62ad0f40dbc07fa",
+        "type": "debug",
+        "z": "c614b88863a14c2b",
+        "name": "Telegram Success",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1470,
+        "y": 900,
+        "wires": []
+    },
+    {
+        "id": "bb3f0937936bd5ed",
+        "type": "debug",
+        "z": "c614b88863a14c2b",
+        "name": "Telegram Error",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1480,
+        "y": 980,
+        "wires": []
+    }
+]

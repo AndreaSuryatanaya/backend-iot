@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum DeviceStatus {
+  ONLINE
+  OFFLINE
+}
+
+enum ActuatorState {
+  ON
+  OFF
+}
+
+model ProductionLine {
+  id         Int      @id @default(autoincrement())
+  code       String   @unique @db.VarChar(50)
+  name       String   @db.VarChar(100)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  devices Device[]
+
+  @@map("production_lines")
+}
+
+model Device {
+  id                 Int          @id @default(autoincrement())
+  production_line_id Int
+  device_code        String       @db.VarChar(50)
+  name               String       @db.VarChar(100)
+  status             DeviceStatus @default(OFFLINE)
+  last_seen_at       DateTime?
+  created_at         DateTime     @default(now())
+  updated_at         DateTime     @updatedAt
+
+  production_line ProductionLine @relation(fields: [production_line_id], references: [id])
+
+  telemetry_logs TelemetryLog[]
+  actuators      Actuator[]
+
+  @@unique([production_line_id, device_code])
+  @@map("devices")
+}
+
+model TelemetryLog {
+  id          Int      @id @default(autoincrement())
+  device_id   Int
+  temperature Float
+  humidity    Float
+  recorded_at DateTime @default(now())
+  created_at  DateTime @default(now())
+
+  device Device @relation(fields: [device_id], references: [id])
+
+  @@index([device_id, recorded_at])
+  @@map("telemetry_logs")
+}
+
+model Actuator {
+  id          Int           @id @default(autoincrement())
+  device_id   Int
+  name        String        @db.VarChar(100)
+  state       ActuatorState @default(OFF)
+  reported_at DateTime
+  created_at  DateTime      @default(now())
+  updated_at  DateTime      @updatedAt
+
+  device Device @relation(fields: [device_id], references: [id])
+
+  @@unique([device_id, name])
+  @@map("actuators")
+}
